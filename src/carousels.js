@@ -201,7 +201,7 @@ function ranking(p,y){
 function posters(parent,home=true){
  const w=home?375:335,h=home?568:387
  const rail=box(parent,home?'hero':'poster',0,0,375,h,'swipe')
- const inset=(375-w)/2,step=w+inset
+ const inset=(375-w)/2,step=w+(home?16:inset)
  const items=home?['dora','hero']:['poster','summit','maserati']
  const progress=dots(parent,items.length,home?582:369,375)
  const slides=items.map((key,index)=>{
@@ -238,7 +238,6 @@ function posters(parent,home=true){
    card.inert=!front
    card.style.visibility=front||i===next?'visible':'hidden'
    if(!front&&i!==next)return
-   // Same swipe in both feeds. The home cards meet edge to edge.
    move(card,((front?0:dir)-t)*step)
   })
   progress(index+t)

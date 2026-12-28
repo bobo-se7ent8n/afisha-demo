@@ -477,8 +477,8 @@ main{box-shadow:0 0 0 8px #111113,0 0 0 9.5px #29292b,0 18px 54px #15192329;isol
 #popup #screens{display:block;width:100%;padding:0}
 #popup>section>h2{text-align:center;font-size:21px;margin:6px 25px}
 #popup>section>button{position:relative;background:#212124;color:white;font:700 16px var(--appFont);width:100%;height:50px;margin-top:22px}
-#hero{border-radius:24px;background:#100e12}
-#poster .bill{border-radius:24px}
+#hero{background:linear-gradient(to bottom,#000 62%,#101010 69%,#505050 77%,#bdbdbd 86%,#f1f1f1 93%,#fcfcfc 98%)}
+#hero .bill,#poster .bill{border-radius:24px}
 .bill{will-change:transform}
 #filmBody>.dots i,#filmBody>.dots i.on{background:#ffffff55}
 #filmBody>.dots i.on:after{background:white}
