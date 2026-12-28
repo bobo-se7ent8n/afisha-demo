@@ -201,7 +201,7 @@ function ranking(p,y){
 function posters(parent,home=true){
  const w=home?375:335,h=home?568:387
  const rail=box(parent,home?'hero':'poster',0,0,375,h,'swipe')
- const inset=(375-w)/2,step=w+(home?16:inset)
+ const inset=(375-w)/2,step=w+(home?8:inset)
  const items=home?['dora','hero']:['poster','summit','maserati']
  const progress=dots(parent,items.length,home?582:369,375)
  const slides=items.map((key,index)=>{
