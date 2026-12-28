@@ -72,12 +72,11 @@ function pager(el,n,step,initial,draw,save,indicator){
    duration=clamp((dir?590:410)*Math.sqrt(len)-Math.min(2,Math.abs(v))*68,185,590)
    if(reducedMotion())duration=1
   }
-  if(el.id==='hero'&&!reducedMotion())duration=clamp((dir?740:390)*Math.sqrt(len)-Math.min(2,Math.abs(v))*92,190,740)
   const slope=clamp(-v*duration/(step*(dir-from||1)),0,isDeck?1.85:2.55)
   function tick(now){
    let t=unit((now-start)/duration),u=t*(slope+t*(3-2*slope+t*(slope-2)))
    // Match the release velocity and decelerate to zero without overshooting.
-   if(isPoster&&el.id!=='hero')u=1-(1-t)**4*(1+(4-slope)*t)
+   if(isPoster)u=1-(1-t)**4*(1+(4-slope)*t)
    if(t<1){fraction=from+(dir-from)*u;draw(base,fraction);raf=requestAnimationFrame(tick)}
    else{
     base=mod(base+dir,n);fraction=target=raf=0;save(base);draw(base,0)
@@ -228,15 +227,6 @@ function posters(parent,home=true){
    const buy=btn(card,'Билет от '+price+' ₽',102,493,171,44,()=>bottomPopup(false))
    if(key==='dora')buy.textContent=buy.getAttribute('aria-label')
   }
-  if(home){
-   const photo=card.firstChild
-   if(key==='hero'){
-    photo.firstChild.setAttribute('href','#heroBackdrop')
-    svg(card,'hero').firstChild.setAttribute('href','#heroDetails')
-   }
-   const details=box(card,'',0,0,w,h,'heroDetails')
-   while(photo.nextSibling!==details)details.append(photo.nextSibling)
-  }
   return card
  })
  pager(rail,items.length,step,0,(index,t)=>{
@@ -248,25 +238,8 @@ function posters(parent,home=true){
    card.inert=!front
    card.style.visibility=front||i===next?'visible':'hidden'
    if(!front&&i!==next)return
-   card.style.zIndex=front?2:1
-   if(!home){
-    // Leave the 20px gutter between cards, clipping only at the screen edge.
-    move(card,((front?0:dir)-t)*step)
-    return
-   }
-   // Reveal the photos independently so two sets of type never overlap.
-   const distance=front?amount:1-amount
-   const shift=(front?-dir:dir)*distance
-   const photo=card.firstChild,details=card.lastChild
-   const edge=amount*132
-   const blur=5*smooth(1-Math.abs(2*amount-1))
-   photo.style.filter=blur?'blur('+px(blur)+')':'none'
-   card.style.maskImage=front&&amount
-    ? 'linear-gradient(to '+(dir>0?'left':'right')+',transparent '+(edge-32)+'%,black '+edge+'%)'
-    : 'none'
-   photo.style.transform='translate3d('+px(shift*17)+',0,0) scale('+(1+.115*distance)+')'
-   details.style.opacity=1-smooth((distance-.12)/.37)
-   move(details,shift*52,0)
+   // Same swipe in both feeds. The home cards meet edge to edge.
+   move(card,((front?0:dir)-t)*step)
   })
   progress(index+t)
  },()=>{},progress.node)
