@@ -480,7 +480,8 @@ main{box-shadow:0 0 0 8px #111113,0 0 0 9.5px #29292b,0 18px 54px #15192329;isol
 #hero{border-radius:24px;background:#100e12}
 #poster .bill{border-radius:24px;box-shadow:none}
 .bill{will-change:transform;box-shadow:0 0 32px #0005}
-.posterShade{background:#070710;pointer-events:none;will-change:opacity}
+#hero .bill{will-change:opacity;box-shadow:none}
+#hero .bill>:first-child,.heroDetails{will-change:transform,opacity}
 #filmBody>.dots i,#filmBody>.dots i.on{background:#ffffff55}
 #filmBody>.dots i.on:after{background:white}
 #navSettings{display:none}
