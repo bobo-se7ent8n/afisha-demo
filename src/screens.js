@@ -5,7 +5,8 @@ const chatY=644+belowWeek
 const titleY=chatY+327
 const rankingY=titleY+art.eventTitle[3]
 const belowRank=rankingY-1264
-const homeHeight=2822+belowRank,filmHeight=2366-128-43
+let homeHeight=2890+belowRank
+const filmHeight=2366-128-43
 const screenHeight=()=>mode==='home'?homeHeight:filmHeight
 function render(){
  view.onscroll=null;content.replaceChildren();head.replaceChildren();hide=0
@@ -30,6 +31,7 @@ function render(){
  svg(body,'cinema',0,1641+belowRank)
  btn(body,'Сходим в кино?',12,1644+belowRank,220,52,()=>setFilm(true,'section'))
  rail(body,'movies',1697+belowRank,tr=>btn(tr,'Перейти в кино',0,0,540,285,()=>setFilm(true,'section')))
+ mountPreferences(body)
  let feed=box(flow,'filmBody',0,754,375,1971)
  posters(feed,false)
  const theaterTitle=svg(feed,'theaterTitle',0,404)

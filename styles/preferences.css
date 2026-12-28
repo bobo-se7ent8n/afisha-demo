@@ -1,0 +1,45 @@
+#tasteTrigger{display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px var(--appFont);color:#686871;transition:scale .18s}
+#tasteTrigger svg{position:static}
+#tasteTrigger:active{scale:.95}
+#tasteIdeas h3{margin:0 0 12px;font-size:21px;letter-spacing:-.6px}
+#tasteIdeas p{margin:0;padding:12px 0;border-bottom:1px solid #eaeaf0;font:500 14px var(--appFont);letter-spacing:-.35px}
+#tasteIdeas small{display:inline-block;width:87px;color:#686871;font-size:12px}
+#tasteLayer{position:absolute;inset:0;z-index:90;display:flex;align-items:end;background:#06061588;color:white}
+#tastePanel{--light:hsl(var(--hue) 95% 78%);width:100%;max-height:97%;display:flex;flex-direction:column;overflow:hidden;border-radius:32px 32px 0 0;background:radial-gradient(ellipse 100% 55% at 50% 24%,hsl(var(--hue) 70% 33%),transparent 100%),linear-gradient(160deg,#10264a,#0c1027 72%);padding:0 18px;font-family:var(--appFont)}
+#tastePanel button{position:relative;font:600 14px var(--appFont);color:inherit;transition:background .22s,color .22s,scale .2s,box-shadow .3s;touch-action:manipulation}
+#tastePanel button:active{scale:.94}
+#tastePanel :focus-visible{outline:2px solid white;outline-offset:-2px}
+#tastePanel header,#tastePanel footer{display:flex;align-items:center;justify-content:space-between;flex:none}
+#tastePanel header{padding:21px 0 12px}
+#tastePanel h2{margin:0;font-size:21px;letter-spacing:-.8px}
+#tastePanel #tasteClose{background:#ffffff1a;width:34px;height:34px;font:24px/32px Arial}
+#tastePanel article{overflow-y:auto;overscroll-behavior:contain;padding:0 18px 10px;margin:0 -18px}
+#tastePanel h3{font-size:17px;letter-spacing:-.45px;margin:21px 0 12px}
+#tastePanel h3:first-child{margin-top:5px}
+#tastePad{height:231px;border-radius:26px;position:relative;touch-action:none;cursor:crosshair;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 0 100%,#095c97,transparent 71%),radial-gradient(ellipse at 100% 5%,#773bbd,transparent 75%),linear-gradient(135deg,#263995,#104f85);box-shadow:inset 0 0 0 1px #ffffff25,inset 0 -4px 20px #97ceff25,0 12px 30px #04044930}
+#tastePad:before,#tastePad:after,#tastePad i,#tastePad b{content:"";position:absolute;pointer-events:none}
+#tastePad:before,#tastePad i,#tastePad b{top:var(--y);left:var(--x);translate:-50% -50%;transition:left .36s cubic-bezier(.2,.8,.2,1.14),top .36s cubic-bezier(.2,.8,.2,1.14),scale .35s cubic-bezier(.2,.9,.2,1.4)}
+#tastePad.held:before,#tastePad.held i,#tastePad.held b{transition-property:scale}
+#tastePad:before{width:390px;height:390px;background:radial-gradient(circle,hsl(var(--hue) 100% 72% / .97),hsl(var(--hue) 97% 61% / .55) 29%,transparent 69%);mix-blend-mode:screen}
+#tastePad:after{inset:11.5% 3.875%;background:radial-gradient(circle,#fff9 1px,transparent 1.5px) center/11.111% 14.285%}
+#tastePad span{position:absolute;font:600 11px var(--appFont);color:white;text-shadow:0 1px 5px #0613389c;z-index:1;pointer-events:none}
+#tastePad span:first-child,#tastePad span:nth-child(4){left:50%;translate:-50% 0}
+#tastePad span:first-child{top:10px}
+#tastePad span:nth-child(4){bottom:10px}
+#tastePad span:nth-child(2),#tastePad span:nth-child(3){top:50%;translate:0 -50%;padding:5px 7px;background:#0d16446e;border-radius:12px}
+#tastePad span:nth-child(2){left:6px}
+#tastePad span:nth-child(3){right:6px}
+#tastePad b{width:34px;height:34px;z-index:2;border:3px solid white;border-radius:50%;background:linear-gradient(140deg,#ffffffed,var(--light));box-shadow:0 2px 6px #10185666,0 0 22px #ffffff99,0 0 50px var(--light)}
+#tastePad i{width:54px;height:54px;border-radius:50%;border:1px solid #fff7;box-shadow:inset 0 0 12px #fff3}
+#tastePad.held b{scale:1.15}
+#tastePad.held i{scale:1.32}
+#tastePosition{display:block;text-align:center;margin-top:12px;font-size:14px;color:#eff8ff;font-weight:600}
+#tasteTypes,#tasteMoods{display:flex;gap:7px;flex-wrap:wrap}
+#tastePanel article button{font-size:13px;font-weight:500;letter-spacing:-.3px;padding:0 12px;height:35px;background:#ffffff13;box-shadow:inset 0 0 0 1px #ffffff17}
+#tastePanel article button[aria-pressed=true]{color:#11172e;background:var(--tone);box-shadow:0 0 16px color-mix(in srgb,var(--tone) 23%,transparent)}
+#tastePanel footer{gap:10px;padding:12px 0 max(30px,env(safe-area-inset-bottom))}
+#tastePanel footer button{height:48px;flex:1;background:#ffffff10}
+#tastePanel #tasteApply{flex:1.45;color:#111631;background:white;box-shadow:0 4px 24px #859bff33}
+@media(prefers-reduced-motion:reduce){#tastePanel *,#tastePad:before{transition:none!important}}
+#tastePad span{transition:transform .28s cubic-bezier(.22,.76,.2,1)}
+#tastePad.nearLeft span:nth-child(2),#tastePad.nearRight span:nth-child(3){transform:translateY(-76px)}

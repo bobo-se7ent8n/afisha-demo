@@ -229,6 +229,12 @@ function posters(parent,home=true){
   }
   return card
  })
+ if(home)rail.personalize=filmFirst=>{
+  slides.sort((a,b)=>Number(b.classList.contains('hero'))-Number(a.classList.contains('hero')))
+  if(!filmFirst)slides.reverse()
+  slides.forEach((card,i)=>card.querySelector('.recommendation').textContent='№'+(i+1)+' для вас')
+  rail.reset()
+ }
  pager(rail,items.length,step,0,(index,t)=>{
   const amount=Math.abs(t),dir=Math.sign(t)
   const next=mod(index+dir,items.length)
