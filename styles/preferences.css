@@ -33,7 +33,7 @@
 #tastePad.held b{scale:1.15}
 #tastePad.held i{scale:1.16}
 #tastePosition{display:block;text-align:center;margin-top:12px;font-size:14px;color:#fff0f8;font-weight:600}
-#tasteExtra:not([hidden]){display:flex;gap:7px;flex-wrap:wrap}
+#tasteTypes,#tasteExtra:not([hidden]){display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
 #tastePanel article button{font-size:13px;font-weight:500;letter-spacing:-.3px;padding:0 12px;height:35px;background:#ffffff13;box-shadow:inset 0 0 0 1px #ffffff17}
 #tastePanel article button[aria-pressed=true]{color:#30132b;background:var(--tone);box-shadow:0 0 16px color-mix(in srgb,var(--tone) 23%,transparent)}
 #tastePanel footer{gap:10px;padding:12px 0 max(30px,env(safe-area-inset-bottom))}
@@ -53,4 +53,4 @@
 #tastePriorities svg{position:static;width:32px;height:32px}
 #tastePriorities button:nth-child(2){--tone:#ffb266!important}
 #tastePriorities button[aria-pressed=true] span{background:color-mix(in srgb,var(--tone) 18%,transparent);box-shadow:inset 0 0 0 2px var(--tone),0 0 18px color-mix(in srgb,var(--tone) 26%,transparent)}
-#tasteTypes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#tastePanel #tasteMore{margin-inline:auto}
