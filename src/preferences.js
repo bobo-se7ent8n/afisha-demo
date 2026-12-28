@@ -77,7 +77,6 @@ function openTaste(){
    const b=document.createElement('button')
    b.textContent=name
    if(id==='tastePriorities')b.insertAdjacentHTML('afterbegin','<span><svg aria-hidden="true" viewBox="0 0 40 40">'+priorityIcons[i]+'</svg></span>')
-   b.style.setProperty('--tone', ['#ffb6da','#ffc197','#e3b2ff','#ff9fb2','#ffcf9b','#ffadb3','#d7b4ff','#ffaecc'][i%8])
    b.onclick=()=>{
     draft.tags=draft.tags.includes(name)?draft.tags.filter(t=>t!==name):[...draft.tags,name]
     draw()
@@ -109,8 +108,8 @@ function openTaste(){
  }
  function drawPad(){
   const {x,y}=draft
-  pad.style.setProperty('--x',(50+x*40)+'%')
-  pad.style.setProperty('--y',(50-y*24)+'%')
+  pad.style.setProperty('--x',(50+x*32)+'%')
+  pad.style.setProperty('--y',(50-y*32)+'%')
   const corner=tasteCorner(x,y)
   const labels=pad.querySelectorAll('span')
   labels.forEach((el,i)=>el.style.opacity=corner===i?1:.75)
@@ -126,7 +125,7 @@ function openTaste(){
  }
  function track(e){
   const r=pad.getBoundingClientRect()
-  position(((e.clientX-r.left)/r.width-.5)/.40,(.5-(e.clientY-r.top)/r.height)/.24)
+  position(((e.clientX-r.left)/r.width-.5)/.32,(.5-(e.clientY-r.top)/r.height)/.32)
  }
  pad.onpointerdown=e=>{
   if(pointer!==null||e.button)return

@@ -7,19 +7,19 @@
 #tastePanel button:active{scale:.94}
 #tastePanel :focus-visible{outline:2px solid white;outline-offset:-2px}
 #tastePanel header,#tastePanel footer{display:flex;align-items:center;justify-content:space-between;flex:none}
-#tastePanel header{padding:21px 0 12px}
+#tastePanel header{padding:16px 0 8px}
 #tastePanel h2{margin:0;font-size:21px;letter-spacing:-.8px}
 #tastePanel #tasteClose{background:#ffffff1a;width:34px;height:34px;font:24px/32px Arial}
-#tastePanel article{overflow-y:auto;overscroll-behavior:contain;padding:0 18px 10px;margin:0 -18px}
-#tastePanel h3{font-size:17px;letter-spacing:-.45px;margin:21px 0 12px}
+#tastePanel article{overflow-y:auto;overscroll-behavior:contain;padding:0 18px 4px;margin:0 -18px}
+#tastePanel h3{font-size:17px;letter-spacing:-.45px;margin:15px 0 10px}
 #tastePanel h3:first-child{margin-top:5px}
-#tastePad{height:216px;border-radius:26px;position:relative;touch-action:none;cursor:crosshair;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#59345f44,#321e43aa);box-shadow:inset 0 -12px 30px #130a2029,0 12px 32px #16081c1c}
+#tastePad{width:100%;aspect-ratio:1;border-radius:26px;position:relative;touch-action:none;cursor:crosshair;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#59345f44,#321e43aa);box-shadow:inset 0 -12px 30px #130a2029,0 12px 32px #16081c1c}
 #tastePad em{position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 26px #ffc4ef88,inset 0 0 5px #ffe0fb55;mask-image:radial-gradient(ellipse 210px 175px at var(--x) var(--y),#000,transparent)}
 #tastePad:before,#tastePad:after,#tastePad i,#tastePad b{content:"";position:absolute;pointer-events:none}
 #tastePad:before,#tastePad i,#tastePad b{top:var(--y);left:var(--x);translate:-50% -50%;transition:left .36s cubic-bezier(.2,.8,.2,1.14),top .36s cubic-bezier(.2,.8,.2,1.14),scale .35s cubic-bezier(.2,.9,.2,1.4)}
 #tastePad.held:before,#tastePad.held i,#tastePad.held b{transition-property:scale}
 #tastePad:before{width:430px;height:370px;background:radial-gradient(ellipse,#ec9bdd65,#cb80d23d 36%,transparent 71%)}
-#tastePad:after{inset:20% 0;background:radial-gradient(circle,#ffefff75 1px,transparent 1.5px) center/20% 20%}
+#tastePad:after{inset:10%;background:radial-gradient(circle,#ffefff75 1px,transparent 1.5px) center/20% 20%}
 #tastePad span{position:absolute;font:600 11px var(--appFont);color:white;text-shadow:0 1px 5px #4710309c;z-index:1;pointer-events:auto}
 #tastePad span:nth-child(-n+2){top:14px}
 #tastePad span:nth-child(n+3){bottom:14px}
@@ -29,11 +29,11 @@
 #tastePad i{width:44px;height:44px;border-radius:50%;border:1px solid #fff3;box-shadow:inset 0 0 12px #fff3}
 #tastePad.held b{scale:1.15}
 #tastePad.held i{scale:1.16}
-#tastePosition{display:block;text-align:center;margin-top:12px;font-size:14px;color:#fff0f8;font-weight:600}
+#tastePosition{display:block;text-align:center;margin-top:8px;font-size:14px;color:#fff0f8;font-weight:600}
 #tasteTypes,#tasteExtra:not([hidden]){display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
 #tastePanel article button{font-size:13px;font-weight:500;letter-spacing:-.3px;padding:0 12px;height:35px;background:#ffffff13;box-shadow:inset 0 0 0 1px #ffffff17}
 #tastePanel article button[aria-pressed=true]{color:#211824;background:#fff;box-shadow:none}
-#tastePanel footer{gap:10px;padding:12px 0 max(30px,env(safe-area-inset-bottom))}
+#tastePanel footer{gap:10px;padding:10px 0 max(26px,env(safe-area-inset-bottom))}
 #tastePanel footer button{height:48px;flex:1;background:#ffffff10}
 #tastePanel #tasteApply{flex:1.45;color:#30132b;background:white;box-shadow:0 4px 24px #ff9bb533}
 @media(prefers-reduced-motion:reduce){#tastePanel *,#tastePad:before{transition:none!important}}
@@ -48,6 +48,5 @@
 #tastePanel #tastePriorities button{display:grid;justify-items:center;gap:8px;flex:1;background:none;box-shadow:none;padding:0;height:auto;color:white}
 #tastePriorities span{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#ffffff10;transition:box-shadow .25s,background .25s}
 #tastePriorities svg{position:static;width:32px;height:32px}
-#tastePriorities button:nth-child(2){--tone:#ffb266!important}
-#tastePriorities button[aria-pressed=true] span{background:color-mix(in srgb,var(--tone) 18%,transparent);box-shadow:inset 0 0 0 2px var(--tone),0 0 18px color-mix(in srgb,var(--tone) 26%,transparent)}
+#tastePriorities button[aria-pressed=true] span{background:white;box-shadow:0 0 16px #ffffff24}
 #tastePanel #tasteMore{margin-inline:auto}
