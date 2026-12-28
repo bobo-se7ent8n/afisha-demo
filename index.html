@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no">
+  <link rel="icon" href="data:,">
+  <title>Афиша</title>
+  <link rel="stylesheet" href="styles/prototype.css">
+  <script defer src="assets/artwork.js"></script>
+  <script defer src="src/art-layout.js"></script>
+  <script defer src="src/core.js"></script>
+  <script defer src="src/carousels.js"></script>
+  <script defer src="src/calendar.js"></script>
+  <script defer src="src/filter-bar.js"></script>
+  <script defer src="src/filters.js"></script>
+  <script defer src="src/screens.js"></script>
+  <script defer src="src/ticket.js"></script>
+  <script defer src="src/navigation.js"></script>
+  <script defer src="src/gestures.js"></script>
+  <script defer src="src/city-hint.js"></script>
+  <script defer src="src/main.js"></script>
+</head>
+<body>
+<section class="demo" aria-label="Прототип Афиши">
+ <main aria-label="Экран приложения">
+  <div id="stage">
+   <div id="scroll"><div id="content"></div></div>
+   <div id="head"></div><div id="foot"></div>
+  </div>
+ </main>
+ <nav id="screens" aria-labelledby="screensTitle">
+  <h1 id="screensTitle">Экраны</h1>
+  <section aria-labelledby="homeTitle">
+   <h2 id="homeTitle">Главная</h2>
+   <button data-screen="0" aria-current="page"><span>1</span>Нет билета</button>
+   <button data-screen="1"><span>2</span>Есть билет</button>
+   <button data-screen="2"><span>3</span>Тултип смены города</button>
+  </section>
+  <section aria-labelledby="kinoTitle">
+   <h2 id="kinoTitle">Кино</h2>
+   <button data-screen="3"><span>4</span>Нет билета</button>
+   <button data-screen="4"><span>5</span>Есть билет</button>
+  </section>
+ </nav>
+</section>
+</body>
+</html>

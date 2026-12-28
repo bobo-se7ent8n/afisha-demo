@@ -1,0 +1,489 @@
+/* Original styles — layout, components and motion. */
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+body{margin:0;background:#e9eaed;display:grid;place-items:center;height:100dvh;overflow:hidden;font:15px Arial,sans-serif;overscroll-behavior:none}
+main{position:relative;overflow:hidden;background:black;box-shadow:0 14px 60px #15192324}
+#stage{transform-origin:0 0;width:375px;position:absolute;overflow:hidden;background:#000;touch-action:pan-y}
+@media(min-width:600px){main{border-radius:38px}}
+div,button,svg,img{position:absolute;left:0;top:0}
+svg,img{pointer-events:none;display:block}
+button{cursor:pointer;background:transparent;border:0;padding:0;border-radius:24px}
+button:focus-visible{outline:3px solid #ff6e62;outline-offset:-3px}
+#scroll{overflow-anchor:none;width:375px;height:100%;overflow:auto hidden;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none}
+#content{width:375px;position:relative;background:black}
+#sheet{isolation:isolate;background:#fcfcfc;border-radius:32px 32px 0 0;width:375px;overflow:hidden}
+#head{width:375px;height:68px;z-index:12;pointer-events:none;will-change:transform}
+#head button{pointer-events:auto}
+#head>svg{overflow:visible}
+#foot{bottom:0;top:auto;height:108px;width:375px;z-index:13;background:linear-gradient(transparent,#fcfcfc 97%);pointer-events:none}
+#foot button{pointer-events:auto}
+.rail,.swipe{isolation:isolate;overflow:hidden;cursor:grab;touch-action:pan-y}
+.rail:active,.swipe:active{cursor:grabbing}
+.rail>div,.move{will-change:transform}
+#calendar{z-index:2;pointer-events:none}#calendar button,#calendar .rail{pointer-events:auto}#pill{background:#ef3124;border-radius:25px;transition:transform .38s cubic-bezier(.2,.9,.25,1.12),opacity .18s}
+.day{transition:filter .2s}
+.chosen{filter:brightness(0) invert(1)}
+#dots,.dots{display:flex;gap:4px;justify-content:center;align-items:center}
+.dots i{width:6px;height:6px;border-radius:5px;background:#d9d9d9;transition:width .3s,background .3s}
+.dots i.on{width:25px;background:#212124}
+#ticket{transform-origin:50% 0;cursor:pointer}
+#ranking{border-radius:24px;background:#1b1010}
+.aux img{object-fit:cover;width:100%;height:100%}
+
+#filterRail{z-index:2;overflow:hidden}
+#filterRail button,#filterRail .chip{background:white;border-radius:24px;box-shadow:0 2px 6px #11122408,0 4px 19px #1918250c}
+#filterRail .chip{transition:background-color .21s ease,width .32s cubic-bezier(.22,.76,.2,1),transform .36s cubic-bezier(.22,.76,.2,1)}
+#filterRail .chip svg{transition:filter .2s,transform .32s cubic-bezier(.22,.76,.2,1)}
+#filterRail .ink{background:#212124;color:white}
+.ink .glyph{filter:brightness(0) invert(1)}
+#pop{border-radius:50%;background:#f2f3f5;transition:background-color .19s}
+.ink #pop{background:transparent}
+#filmFilter:active{scale:.95}
+#chipGroup,#chipTrack{transition:transform .36s cubic-bezier(.22,.76,.2,1)}
+#fan{overflow:hidden;isolation:isolate;cursor:default}
+#fan .cover{cursor:grab}#fan .cover:active{cursor:grabbing}
+#fan .weekBadgeZone{cursor:default}
+.cover{overflow:hidden;transform-origin:center center;border-radius:32px;will-change:transform;backface-visibility:hidden;background:#282727;box-shadow:0 3px 7px rgba(21,10,7,.07)}
+.front{pointer-events:none;will-change:transform,opacity;transform-origin:center}
+.cover:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffffc4;pointer-events:none}
+#heroWrap{overflow:hidden;border-radius:0 0 24px 24px}#heroPane{will-change:transform}#bank{transform-origin:50% 0}#flow,#heroWrap{will-change:transform}
+#head{overflow:hidden}
+#hero,#fan,#ranking{outline-offset:-4px}
+#ticketTap{border-radius:0}
+#ticketTap[aria-expanded="false"]{clip-path:polygon(0 100%,3% 65%,14% 28%,13% 5%,23% 0,34% 7%,54% 3%,79% 14%,91% 9%,98% 17%,96% 38%,100% 72%,100% 100%)}
+#ticketTap[aria-expanded="true"]{left:19px!important;top:127px!important;width:337px!important;height:456px!important;border-radius:24px}
+#ticket,#full{will-change:transform,opacity}
+#ticket{pointer-events:none}
+#full{transform-origin:50% 0}
+#stub{transform-origin:55% 91%}
+#stage.busy #scroll{overflow:hidden}
+#stage.busy{touch-action:none}
+#heroWrap,#calendar,#body,#filmBody{width:375px}
+#calendar{isolation:isolate}
+#sheet{background:#fcfcfc}
+#sheet.withBanner{background:linear-gradient(#000 0 3px,#fcfcfc 3px)}
+#heroWrap:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:#000}
+#ticket{overflow:hidden}
+#sheet.withTicket:before{content:"";position:absolute;top:0;left:24px;right:24px;height:3px;background:#fcfcfc}
+.dots{pointer-events:none}
+#body,#filmBody{isolation:isolate}
+
+#ranking .dots i{background:#ffffff69}
+#ranking .dots i.on{background:white}
+#ranking>svg,.aux{will-change:transform,opacity}
+#ranking .dots{pointer-events:none;gap:3px}
+#ranking .dots i{transition:width .26s ease,background-color .19s ease}
+@font-face{font-family:AfishaInter;font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/afisha-inter-400.woff) format("woff")}
+@font-face{font-family:AfishaInter;font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/afisha-inter-700.woff) format("woff")}
+/*Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+:root{--appFont:-apple-system,BlinkMacSystemFont,"SF Pro Text",AfishaInter,Arial,sans-serif;--red:#ef3124;--ink:#212124;--muted:#777781}
+button:focus-visible,#ranking:focus-visible,#fan:focus-visible{outline:2px solid #7878849a;outline-offset:-2px}
+#ranking .aux{border-radius:24px;overflow:hidden;box-shadow:0 2px 3px #0000000b,0 6px 9px #00000013,0 14px 25px #0000001c}
+#ranking .dots i{background:#d9d9d980}
+#ranking .dots i.on{background:#fff}
+#calendar button.day{color:var(--ink);z-index:3}
+#calendar button.day .weekday{width:24px;height:16px;top:14.5px;left:calc(50% - 12px);color:var(--muted)}
+#calendar button.day .numeral{width:24px;height:14px;top:32px;left:calc(50% - 12px)}
+#calendar button.day.weekend,#calendar button.day.weekend .weekday{color:var(--red)}
+#stage.picking #scroll{overflow:hidden}
+#stage.picking{overscroll-behavior:none}
+#dateOverlay{position:absolute;inset:0;z-index:60;display:flex;align-items:flex-end;background:rgba(0,0,0,.43);color:var(--ink);font-family:var(--appFont);overscroll-behavior:none;isolation:isolate}
+#datePanel{display:flex;flex-direction:column;position:relative;outline:0;width:100%;max-height:calc(100% - 12px);background:#fcfcfc;border-radius:32px 32px 0 0;overflow:hidden;padding-bottom:max(22px,env(safe-area-inset-bottom,0px));box-shadow:0 -5px 35px #0909190a}
+#dateOverlay button,#dateOverlay svg{position:static}
+#dateOverlay button{font-family:inherit;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+#dateOverlay [hidden]{display:none!important}
+#dateHead{position:relative;display:flex;align-items:center;justify-content:space-between;flex:none;padding:20px 20px 8px;cursor:grab;touch-action:none}
+#dateHead:active{cursor:grabbing}
+.grabHandle{position:absolute;left:calc(50% - 18px);top:7px;width:36px;height:4px;border-radius:2px;background:rgba(5,11,44,.18)}
+#pickerTitle{font-size:24px;font-weight:700;letter-spacing:-.78px;line-height:30px;margin:0}
+#dateOverlay .round{height:40px;width:40px;display:grid;place-items:center;background:#f1f2f4;color:#6f6f77;border-radius:50%;transition:background-color .16s,scale .18s}
+#dateOverlay .round svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linejoin:round}
+#dateOverlay .round:active{scale:.916;background-color:#e5e6e9}
+#pickerBody{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0}
+#monthNav{display:flex;gap:8px;align-items:center;margin:10px 20px 9px}
+#monthName{font-weight:700;letter-spacing:-.55px;font-size:20px;line-height:26px;flex:1;margin:0}
+#monthName span{font-weight:400;color:#81818a}
+#dateOverlay #monthNav .round{color:var(--ink);width:40px;height:40px}
+#monthNav .round svg{width:21px;height:21px;stroke-width:2.25;stroke-linecap:round}
+#pickerWeek,.dateGrid{display:grid;grid-template-columns:repeat(7,1fr);padding:0 20px}
+#pickerWeek{height:30px;align-items:center;justify-items:center;color:var(--muted)}
+#pickerWeek svg{height:17.5px;width:26.25px}
+#dateViewport{position:relative;height:282px;overflow:hidden;touch-action:pan-y}
+.dateGrid{position:absolute;inset:0;grid-template-rows:repeat(6,1fr);touch-action:pan-y}
+.dateCell{color:var(--ink);display:grid;place-items:center;touch-action:pan-y!important}
+#datePanel .weekend{color:var(--red)}
+#datePanel .outside{color:#b4b5bd}
+.dayDisc{width:42px;height:42px;position:relative;display:grid;place-items:center;border-radius:50%;transition:background .17s,color .17s,transform .17s}
+.dayDisc .numeral{width:26px;height:15.17px}
+.dateCell:active .dayDisc{transform:scale(.93);background:#050b2c0c}
+.dateCell.refDay .dayDisc:after{content:"";width:3.5px;height:3.5px;border-radius:50%;position:absolute;bottom:6px;background:currentColor}
+
+.dateCell[aria-pressed=true] .dayDisc{color:#fff;background:var(--red)}
+#dateActions{display:flex;gap:8px;padding:20px 20px 6px;flex:none}
+#dateActions button{font-size:16px;line-height:20px;font-weight:600;letter-spacing:-.42px;transition:background .16s,color .16s,scale .18s;white-space:nowrap;height:52px;border-radius:28px}
+#applyDate{color:#fff;background:var(--ink);flex:1}
+#resetDate{color:var(--ink);background:#eff0f2;width:112px}
+#dateActions #applyDate:disabled{cursor:default;background:#eeeff1;color:#868791}
+#dateActions button:not(:disabled):active{scale:.972}
+@media (hover:hover) and (pointer:fine){#dateOverlay .round:hover,#resetDate:hover{background:#e9eaed}.dateCell[aria-pressed=false]:hover .dayDisc{background:#070b2910}}
+@media (prefers-reduced-motion:reduce){#dateOverlay *,#pill{transition:none!important}}
+
+body{background:#e6e8eb;font-family:var(--appFont);color:#111214;-webkit-font-smoothing:antialiased}
+.demo{display:flex;align-items:flex-start;position:relative;gap:clamp(32px,3.5vw,52px)}
+main{box-shadow:0 0 0 8px #111113,0 0 0 9.5px #29292b,0 18px 54px #15192329;isolation:isolate;border-radius:44px}
+#screens{width:clamp(222px,19vw,252px);padding-top:4px}
+#screens h1{font-weight:700;font-size:23px;line-height:28px;margin:0;letter-spacing:-.75px}
+#screens h2{font-weight:600;color:#898e94;letter-spacing:.72px;font-size:12px;line-height:17px;text-transform:uppercase;margin:18px 0 6px}
+#screens section+section h2{margin-top:22px}
+#screens button{font:inherit;color:#414449;position:relative;display:flex;align-items:center;transition:background .2s,color .2s,box-shadow .2s,scale .14s;touch-action:manipulation}
+#screens button{height:38px;width:100%;font-size:14px;font-weight:500;letter-spacing:-.2px;gap:10px;padding:0 11px;border-radius:11px}
+#screens button span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;font-size:11.5px;letter-spacing:0;background:#d8dadd;font-weight:600;transition:color .2s,background .2s}
+@media(hover:hover){#screens button:not([aria-current]):hover{background:#ffffff70;color:#111214}}
+#screens button[aria-current]{background:#fff;color:#111214;box-shadow:0 1px 3px #1317230c,0 2px 8px #1317230d}
+#screens button[aria-current] span{background:#101010;color:white}
+#screens button:active{scale:.976}
+#screens button:focus-visible{outline:2px solid #34384185;outline-offset:2px}
+
+#sheet.withBanner.withTicket:before{display:none}
+#head{height:76px}
+#head #handle{cursor:pointer}
+#ticketGroup{width:375px;height:599px;pointer-events:none}
+#ticketGroup #ticketTap{pointer-events:auto}
+#ticketGroup[hidden]{display:none}
+
+
+#theatersRail{padding:0}
+#head svg:first-child{overflow:visible}
+@media(max-width:699px){
+ .demo{width:100%;height:100%;align-items:center;flex-direction:column-reverse;gap:0;justify-content:flex-end}
+ main{border-radius:0;box-shadow:none}
+ #screens{display:none}
+
+
+
+
+
+
+}
+@media(min-width:700px) and (max-height:610px){#screens{padding-top:0}#screens h2,#screens section+section h2{margin-top:12px}main{border-radius:29px}}
+
+@media(min-width:700px) and (max-height:360px){#screens{overflow:auto;max-height:calc(100dvh - 32px)}}
+#sheet.withTicket.withBanner{background:linear-gradient(#000 0 46px,#fcfcfc 46px)}
+#bank{clip-path:inset(0 0 14px)}
+#foot{transition:translate .24s cubic-bezier(.22,.76,.2,1),opacity .2s}
+#foot.underTicket{translate:0 112px;opacity:0}
+#foot.underTicket button{pointer-events:none}
+@media(prefers-reduced-motion:reduce){#foot,#screens button{transition:none}}
+
+
+/* Tag feedback stays local to each button. */
+#filterRail .toggleTag.tagSelected,.suggestion.tagSelected>rect:first-child{background:#212124;fill:#212124;fill-opacity:1}
+.tagText,.suggestion>rect:first-child{transition:fill .185s,fill-opacity .185s}
+.tagIconBg{transition:opacity .19s}
+.tagSelected .tagText{fill:#fff;fill-opacity:1}
+.tagSelected .tagIconBg{opacity:0}
+.suggestion{transform-box:fill-box;transform-origin:center}
+.suggestionHit{touch-action:pan-y}
+#filterRail .toggleTag:active{scale:.967}
+#filterRail:active .toggleTag:active{cursor:grabbing}
+#filterRail [inert]{pointer-events:none}
+
+/* The QR glyph and its number share a single date button. */
+
+@media(prefers-reduced-motion:reduce){#filterRail .toggleTag,.tagIconBg,.tagText,.suggestion>rect:first-child{transition:none}}
+#filterRail .chip#calendarButton{display:flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap;touch-action:manipulation;font:600 14.5px/20px var(--appFont);letter-spacing:-.32px;color:var(--ink)}
+#filterRail .chip#calendarButton.ink{color:white}
+#calendarButton .monthArrow{position:static;color:currentColor;opacity:.73;flex:none}
+#calendarButton .monthArt{display:none}
+#calendarButton.useArt .monthArt{display:block}
+#calendarButton.useArt #monthLabel{display:none}
+#calendarButton.useArt .monthArrow{position:absolute;top:12px;left:auto;bottom:auto;right:12px}
+#monthLabel{flex:none}
+#calendarButton[aria-expanded=true] .monthArrow{transform:rotate(180deg)}
+#calendarButton:active,#filterIcon:active,#filterRail .applied:active{scale:.95}
+#filterRail .applied{font:600 14px/40px var(--appFont);letter-spacing:-.27px;max-width:194px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 15px}
+#appliedTags,#extraChips{transition:transform .32s cubic-bezier(.22,.76,.2,1)}
+#pill{transition:transform .36s cubic-bezier(.2,.9,.25,1.1),opacity .18s,width .25s}
+/* The filter sheet uses the app's typography and neutral controls. */
+#eventShade{position:absolute;inset:0;z-index:50;display:flex;align-items:flex-end;background:rgba(0,0,0,.48);font-family:var(--appFont);color:#16161a;isolation:isolate;overscroll-behavior:none}
+#eventShade [hidden]{display:none!important}
+#eventShade :is(div,svg,button){position:static;inset:auto}
+#eventShade button{font:inherit;color:inherit;display:flex;align-items:center;touch-action:manipulation;justify-content:center;transition:background-color .18s,color .18s,transform .15s,opacity .17s}
+#eventShade button:active{transform:scale(.965)}
+#eventShade button:focus-visible{outline:2px solid #80838d;outline-offset:1px}
+#eventShade :is(h2,h3,p){margin:0}
+#eventShade svg{display:block;width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#eventSheet{position:relative;display:flex;flex-direction:column;width:100%;background:#fff;overflow:hidden;border-radius:26px 26px 0 0;outline:none;max-height:calc(100% - 48px);height:624px;transition:height .34s cubic-bezier(.2,.78,.22,1);box-shadow:0 -4px 26px #070a2110}
+#eventShade .fPage{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;outline:none}
+#eventShade .fHead{position:relative;display:flex;align-items:center;gap:8px;flex:none;padding:17px 8px 7px 20px;min-height:68px;touch-action:none;cursor:grab}
+#eventShade .fHead:after{content:'';position:absolute;background:#c4c5cb;left:50%;width:34px;height:4px;top:6px;border-radius:5px;transform:translateX(-50%)}
+#eventShade h2{font-size:21px;font-weight:700;line-height:26px;letter-spacing:-.65px;flex:1}
+#eventShade h3{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.46px}
+#eventShade .fMini{height:44px;width:44px}
+#eventShade .fMini span,#eventShade .fErase span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#b6b7bf;color:white}
+#eventShade .fMini span svg,#eventShade .fErase svg{width:15px;height:15px;stroke-width:2.65}
+#eventShade .fReset{font-size:14px;font-weight:500;color:#5f6069;min-height:40px;letter-spacing:-.24px;padding:0 1px}
+#eventShade .fBody{position:relative;overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:6px 20px 17px;overflow-anchor:none;touch-action:pan-y}
+#eventShade .fSearch{display:flex;align-items:center;gap:9px;padding:0 0 0 14px;border-radius:15px;background:#f2f3f5;height:48px;flex-shrink:0;color:#777882;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s,background .2s}
+#eventShade .fSearch:focus-within{background:#fff;box-shadow:inset 0 0 0 1.5px #b8bac1}
+#eventShade input{font:400 16px/21px var(--appFont);letter-spacing:-.34px;display:block;min-width:0;width:100%;height:100%;flex:1;background:transparent;outline:none;border:0;appearance:none;padding:0 6px 0 0;user-select:text;-webkit-user-select:text;color:var(--ink);caret-color:var(--red)}
+#eventShade input::placeholder{color:#85868f;opacity:1}
+#eventShade input::-webkit-search-cancel-button{display:none}
+#eventShade .fErase{width:40px;height:42px}
+#eventShade .fErase span{height:18px;width:18px}
+#eventShade .fBlock{margin-top:20px}
+#eventShade .fOptions{margin-top:9px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#eventShade .fChip{font-size:14px;font-weight:400;letter-spacing:-.3px;line-height:18px;min-height:36px;padding:0 13px;white-space:nowrap;background:#f2f3f5;border-radius:22px;gap:8px}
+#eventShade .fChip svg{width:15px;height:15px;stroke-width:2.2}
+#eventShade .fChip[aria-pressed=true],#eventShade .fMain{color:#fff;background:#212124}
+#eventShade .fChip[aria-pressed=true]:active,#eventShade .fMain:active{background:#36363b}
+#eventShade .fCity{padding:0 13px;max-width:100%}
+#eventShade .fGenreBox{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s cubic-bezier(.25,.77,.21,1),opacity .19s}
+#eventShade .fGenreBox.shown{grid-template-rows:1fr;opacity:1}
+#eventShade .fGenreClip{overflow:hidden;min-height:0}
+#eventShade .fPlace{background:#f2f3f5;display:flex;width:100%;margin-top:10px;min-height:50px;text-align:left;padding:12px 14px;gap:8px;border-radius:15px;font-size:15px;letter-spacing:-.32px;line-height:20px}
+#eventShade .fPlace span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#eventShade .fPlace svg{color:var(--muted);width:18px;height:18px}
+#eventShade .fPlace.empty{color:#777882}
+#eventShade .fFooter{display:flex;padding:10px 18px max(22px,env(safe-area-inset-bottom,0px));flex:none;gap:10px;background:white;box-shadow:0 -12px 16px #ffffffd9;z-index:1}
+#eventShade .fMain{border-radius:16px;height:52px;flex:1;font:500 16px/20px var(--appFont);letter-spacing:-.25px}
+#eventShade .fHeader2{padding-left:6px}
+#eventShade .fHeader2 h2{padding-left:0}
+#eventShade .fHeader2 .fBack{width:36px}
+#eventShade .fHeader2 .fReset{margin-right:12px}
+#eventShade .fBack svg{width:23px;height:23px;stroke-width:2.2}
+#eventShade .fSubSearch{margin:9px 20px 4px}
+#eventShade .fList{min-height:0;overflow:auto;overscroll-behavior:contain;flex:1;padding:4px 20px 20px}
+#eventShade .fRow{width:100%;gap:12px;justify-content:space-between;text-align:left;min-height:54px;padding:13px 0;border-radius:12px}
+#eventShade .fRow:active{transform:scale(.985)}
+#eventShade .fRow .fCopy{flex:1;min-width:0}
+#eventShade .fCopy strong{display:block;font-size:16px;line-height:21px;letter-spacing:-.39px;font-weight:400;overflow-wrap:anywhere}
+#eventShade .fCopy small{display:block;font-size:14px;line-height:18px;letter-spacing:-.32px;color:#7d7f87;margin-top:2px;overflow-wrap:anywhere}
+#eventShade .fCheck{display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;border-radius:8px;background:#efeff1;transition:background .16s}
+#eventShade .fCheck svg{width:17px;height:17px;stroke-width:2.8;opacity:0;transform:scale(.6);transition:opacity .16s, transform .18s}
+#eventShade .fRow[aria-checked=true] .fCheck{background:#212124;color:white}
+#eventShade .fRow[aria-checked=true] .fCheck svg{opacity:1;transform:scale(1)}
+#eventShade .fRadio{border-radius:50%;background:transparent}
+#eventShade .fEmpty{color:var(--muted);padding:28px 8px;font-size:15px;line-height:21px;text-align:center}
+#eventShade .fPage[inert]{pointer-events:none}
+@media(prefers-reduced-motion:reduce){#eventShade *{transition:none!important}}
+
+/* Fixed 20 pt outer inset; 12 pt label gap and 24 pt between groups. */
+#eventShade{--edge:20px;--group:24px;--label:12px;--field:40px;--tween:cubic-bezier(.22,.76,.2,1);--safe:max(24px,env(safe-area-inset-bottom,0px))}
+#eventSheet{height:calc(584px + var(--safe));border-radius:28px 28px 0 0;transition:height .3s var(--tween)}
+#eventSheet.filmFilters{height:calc(682px + var(--safe))}
+#eventShade .fHead{height:76px;min-height:76px;gap:8px;padding:16px 9px 8px var(--edge)}
+#eventShade .fHead:after{display:none}
+#eventSheet:after{content:"";position:absolute;left:50%;top:7px;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:#c9cacf;z-index:4;pointer-events:none}
+#eventShade h2{font:700 22px/28px var(--appFont);letter-spacing:-.68px}
+#eventShade h3{font:600 17px/22px var(--appFont);letter-spacing:-.45px}
+#eventShade .fHead .fMini span{width:22px;height:22px}
+#eventShade .fHead .fReset{letter-spacing:-.25px;padding:0;color:#5e606a;font-size:14px;font-weight:500;min-height:44px}
+#eventShade .fBody{padding:8px var(--edge) 20px}
+#eventShade .fBlock{margin-top:var(--group)}
+#eventShade #filterBody>.fBlock:first-child{margin:0}
+#eventShade .fOptions{gap:8px;margin-top:var(--label);flex-wrap:wrap}
+#eventShade .fChip,#eventShade .fPlace{display:inline-flex;align-items:center;justify-content:center;max-width:100%;width:fit-content;height:var(--field);min-height:var(--field);padding:0 15px;gap:8px;border-radius:999px;font:400 15px/20px var(--appFont);letter-spacing:-.33px;background:#f2f3f5;color:#19191c}
+#eventShade .fPlace{margin-top:var(--label);padding-right:13px;display:flex}
+#eventShade .fPlace .fValue{flex:0 1 auto;min-width:0}
+#eventShade .fPlace .fMore{display:flex;flex:0 0 auto;align-items:center;justify-content:center;padding:0 5px;height:20px;min-width:22px;border-radius:12px;font-size:12px;font-weight:500;color:inherit;background:#ffffff29}
+#eventShade #customDate{padding-right:13px}
+#eventShade .fChip svg,#eventShade .fPlace svg{color:inherit;width:16px;height:16px;stroke-width:2.25}
+#eventShade .fChip[aria-pressed=true],#eventShade .fPlace.selected{background:#212124;color:white}
+#eventShade .fPlace:active,#eventShade .fChip:active{transform:scale(.96)}
+#eventShade .fFooter{padding:12px var(--edge) var(--safe);background:white;box-shadow:none}
+#eventShade .fFooter .fMain{height:52px;border-radius:16px;font:500 16px/20px var(--appFont);letter-spacing:-.27px}
+#eventShade .fHeader2{padding-inline:6px var(--edge);gap:4px}
+#eventShade .fHeader2 .fBack{width:44px;justify-content:flex-start;padding-left:7px}
+#eventShade .fHeader2 h2{margin-left:-10px;font-size:21px;letter-spacing:-.63px}
+#eventShade .fHeader2 .fReset{margin:0}
+#eventShade .fSubSearch{margin:8px var(--edge) 8px}
+#eventShade .fSearch{height:50px;gap:10px;padding-left:16px}
+#eventShade .fSearch input{font-size:15px;letter-spacing:-.36px}
+#eventShade .fSubSearch{flex:none}
+@media(pointer:coarse){#eventShade .fSearch input{font-size:16px}}
+#eventShade .fSearch .fErase{width:44px}
+#eventShade .fList{padding:4px var(--edge) 8px}
+#eventShade .fSubSearch+.fList{padding-top:0}
+#eventShade .fList .fRow{min-height:56px;padding-block:14px;gap:16px}
+#eventShade .fRow .fCopy strong{line-height:22px}
+#eventShade .fRow .fCopy small{margin-top:3px}
+#eventShade .fList .fCheck{width:24px;height:24px}
+#eventShade .fRadio{background:#f0f1f3}
+#eventShade .fPage{overflow:hidden;width:100%}
+#eventShade .fGenreBox:not(.shown){visibility:hidden}
+#eventShade .fGenreBox{transition:visibility .27s,grid-template-rows .3s var(--tween),opacity .23s}
+#eventShade .fGenreBox.shown{visibility:visible;transition-delay:0s}
+#eventShade .editingDate #pickerBody{background:none;border:none;box-shadow:none;border-radius:0}
+#eventShade .fPage{background:transparent}
+#eventShade .fHead .fReset{background:transparent;width:auto}
+#eventShade .fHead h2{min-width:0}
+#eventShade #pickerBody{flex:1;min-height:0}
+#eventShade #monthNav{margin:12px var(--edge)}
+#eventShade #monthName{font-size:20px;font-weight:600;line-height:26px}
+#eventShade #monthNav .round{height:40px;width:40px;border-radius:50%;background:#f2f3f5;color:var(--ink)}
+#eventShade #monthNav .round svg{width:21px;height:21px;stroke-width:2.2}
+#eventShade #pickerWeek{margin-bottom:6px}
+#eventShade #pickerWeek svg{width:26.25px;height:17.5px;stroke:none}
+#eventShade #dateViewport{height:324px}
+#eventShade .filmFilters #pickerBody{display:flex;flex-direction:column;padding-bottom:26px}
+#eventShade .filmFilters #pickerWeek{margin-bottom:12px;flex:none}
+#eventShade .filmFilters #monthNav{margin-block:20px;flex:none}
+#eventShade .filmFilters #dateViewport{flex:1;min-height:282px}
+#eventShade .editingDate .dateCell{color:var(--ink);display:grid;place-items:center}
+#eventShade .editingDate .weekend{color:var(--red)}
+#eventShade .editingDate .outside{color:#b4b5bd}
+#eventShade .dayDisc .numeral{width:26px;height:15.17px;stroke:none}
+#eventShade .fMain:disabled{color:#85868f;background:#eeeff1;cursor:default}
+#eventShade .fPage[inert]{pointer-events:none}
+#chipGroup{pointer-events:none}
+#filterRail #filmFilter,#filterRail #calendarButton,#chipGroup{transition:background-color .21s,width .34s cubic-bezier(.28,.76,.23,1),transform .34s cubic-bezier(.28,.76,.23,1)}
+#filterRail #filmFilter{z-index:2}
+#filterRail button:focus:not(:focus-visible){outline:none}
+@media(prefers-reduced-motion:reduce){#filterRail #filmFilter,#filterRail #calendarButton,#chipGroup,#eventSheet{transition:none}}
+/* The pointer and label have no actions. The 32 px control has a 48 px touch target. */
+#hintAnchor{pointer-events:none;z-index:6}
+#hintAnchor.differentCity,#hintAnchor[hidden],#hintAnchor.away{visibility:hidden;pointer-events:none}
+#cityHint{width:190px;height:60px;isolation:isolate;transform-origin:44px -10px;pointer-events:auto;cursor:default;border-radius:30px;touch-action:pan-y}
+#cityHint .hintShell{position:absolute;inset:0;background:#fff;border-radius:30px;filter:drop-shadow(0 6px 16px rgb(0 0 0 / .11)) drop-shadow(0 1px 2px rgb(0 0 0 / .06));pointer-events:none}
+#cityHint .hintTail{left:24px;top:-24px;overflow:visible}
+#cityHint .hintWords{position:absolute;left:20px;top:10px;font:400 13px/20px AfishaInter,Arial,sans-serif;white-space:nowrap;letter-spacing:normal;color:rgba(3,3,6,.88);pointer-events:none}
+#cityHint .hintRing{position:absolute;right:8px;top:14px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,transparent 31%,rgba(255,40,110,.52) 63%,transparent 75%);opacity:0;pointer-events:none}
+#calendar #cityHintOK{left:auto;right:0;top:6px;width:48px;height:48px;border-radius:50%;background:none;box-shadow:none;cursor:pointer;touch-action:manipulation;outline:none}
+#calendar #cityHintOK:disabled{cursor:default;pointer-events:none}
+#cityHintOK .hintDisc,#cityHintOK .hintCheck{position:absolute;left:8px;top:8px;width:32px;height:32px}
+#cityHintOK .hintDisc{overflow:hidden;border-radius:50%;background:linear-gradient(196deg,#f00 0%,#f00 18%,#ff2f5c 31%,#ff6dd9 50%,#ff2f5c 69%,#f00 82%,#f00 100%);background-size:100% 200%;background-position:50% 0%;box-shadow:inset 0 1px rgba(255,255,255,.25)}
+#cityHintOK .hintSheen{position:absolute;left:5px;top:-10px;width:22px;height:52px;rotate:22deg;translate:-40px 0;background:linear-gradient(90deg,transparent 0%,#ffffffd9 40%,transparent 66%,#ffffff80 80%,transparent 92%);pointer-events:none}
+#cityHintOK .hintCheck path{fill:none;stroke:white;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round;transform-box:fill-box;transform-origin:center}
+#cityHintOK .hintGlint{left:auto;right:9px;top:8px;width:10px;height:10px;scale:0;filter:drop-shadow(0 0 2px white)}
+#cityHintOK:focus-visible .hintDisc{outline:2px solid #ef3124;outline-offset:2px}
+#cityHintOK>*{pointer-events:none}
+#hintAnchor.away #cityHint,#hintAnchor.away #cityHintOK{pointer-events:none}
+
+.dots i.on,#ranking .dots i.on{background:#d9d9d9;overflow:hidden}
+#ranking .dots i.on{background:#ffffff55}
+.dots i.on:after{content:"";display:block;height:100%;background:#212124;transform:scaleX(var(--progress,0));transform-origin:left}
+#ranking .dots i.on:after{background:white}
+.bill{border-radius:24px;overflow:hidden;color:white;text-align:center;background:#090a0d;font:13px/18px var(--appFont)}
+.bill img{width:100%;mask-image:linear-gradient(black 26%,#0006 44%,transparent 65%)}
+.bill.maserati{background:#200508}
+.maserati img{top:-65px;mask-image:linear-gradient(black 42%,transparent 68%)}
+.dora img{top:36px;height:375px;mask-image:linear-gradient(transparent,black 6%,black 42%,transparent 81%)}
+.dora{background:linear-gradient(175deg,#c1a8ca,#8793bb 32%,#292939 57%,#101116 88%)}
+.bill section{position:absolute;bottom:24px;width:100%}
+.dora section{bottom:99px}
+.bill strong{font:700 33px/40px var(--appFont);letter-spacing:-1px}
+.bill p{display:flex;justify-content:center;gap:8px;margin:16px 0 8px}
+.bill span{padding:4px 8px;background:#ffffff36;border-radius:20px}
+.dora button{background:white;color:#212124;font:700 16px var(--appFont)}
+.bill button:active{scale:.96}
+#benefit{display:none}
+@media(max-width:699px){#benefit{display:block}}
+#popup{background:#0007;z-index:80;display:flex;align-items:flex-end}
+#popup>section{width:100%;background:#f5f5f6;border-radius:28px 28px 0 0;padding:24px 20px 34px;max-height:100%;overflow:auto}
+#popup #screens{display:block;width:100%;padding:0}
+#popup>section>h2{text-align:center;font-size:21px;margin:6px 25px}
+#popup>section>button{position:relative;background:#212124;color:white;font:700 16px var(--appFont);width:100%;height:50px;margin-top:22px}
+#hero{background:linear-gradient(#000 24px,transparent 24px)}
+#filmBody>.dots i,#filmBody>.dots i.on{background:#ffffff55}
+#filmBody>.dots i.on:after{background:white}
+#navSettings{display:none}
+@media(max-width:699px){
+ #navSettings{display:block}
+ #foot button:first-of-type{display:none}
+}
+#popup>section>button:first-of-type:not(:last-child){background:#e5e5e9;color:#212124;margin-bottom:-12px}
+.bill .recommendation{font:700 13px/20px var(--appFont)}
