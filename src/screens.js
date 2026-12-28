@@ -5,7 +5,7 @@ const chatY=644+belowWeek
 const titleY=chatY+327
 const rankingY=titleY+art.eventTitle[3]
 const belowRank=rankingY-1264
-let homeHeight=2890+belowRank
+const homeHeight=2890+belowRank
 const filmHeight=2366-128-43
 const screenHeight=()=>mode==='home'?homeHeight:filmHeight
 function render(){

@@ -24,49 +24,13 @@ function readTaste(){
  return emptyTaste()
 }
 let taste=readTaste()
-// Category, discovery, scale, popular, suggested outing.
-const outings=[
- [0,-1,-1,0,'Киноклассика в маленьком зале'],
- [0,1,1,1,'Премьеры авторского кино'],
- [1,-1,1,1,'Большой концерт любимых хитов'],
- [1,1,-1,0,'Джаз в камерном клубе'],
- [2,-1,1,1,'Классика на большой сцене'],
- [2,1,-1,0,'Спектакль в квартире'],
- [3,-1,-1,0,'Экскурсия по любимому музею'],
- [3,1,1,1,'Мультимедийная выставка'],
- [4,-1,1,1,'Стендап известных комиков'],
- [4,1,-1,0,'Открытый микрофон'],
- [5,-1,1,1,'Матч на стадионе'],
- [5,1,-1,0,'Мастер-класс по скалолазанию'],
- [6,-1,-1,0,'Разговор об истории искусства'],
- [6,1,1,1,'Научное шоу на большой сцене'],
- [7,-1,1,1,'Летний фестиваль музыки'],
- [7,1,-1,0,'Фестиваль независимых издательств'],
- [8,-1,1,1,'Семейный мюзикл'],
- [9,1,1,1,'Световое шоу'],
- [10,1,-1,0,'Детективный квест'],
- [11,-1,-1,1,'Музыкальный квиз'],
- [12,-1,1,1,'Городской праздник'],
- [13,1,-1,0,'Мастерская керамики'],
- [14,-1,1,1,'Прогулка по центру города'],
- [15,1,-1,0,'Экскурсия по тайным дворам'],
- [16,-1,-1,0,'Спеццены на дневные сеансы'],
- [17,1,-1,0,'Клуб настольных игр']
-]
 function mountPreferences(body){
- const ideas=box(body,'tasteIdeas',20,2000+belowRank,335,174)
- const trigger=btn(body,'Настроить предпочтения',20,0,335,52,openTaste)
+ const trigger=btn(body,'Настроить предпочтения',20,1998+belowRank,335,52,openTaste)
  trigger.id='tasteTrigger'
  trigger.setAttribute('aria-haspopup','dialog')
  trigger.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 6h3m5 0h8M2 14h8m5 0h3"/><circle cx="7.5" cy="6" r="2.5"/><circle cx="12.5" cy="14" r="2.5"/></svg>Настроить предпочтения'
  trigger.refresh=()=>{
   const {x,y,tags}=taste
-  const extra=(x||y||tags.length)?180:0
-  ideas.hidden=!extra
-  trigger.style.top=px(1998+belowRank+extra)
-  homeHeight=2890+belowRank+extra
-  body.style.height=px(homeHeight-732)
-  $('flow').style.height=px(homeHeight)
   const corner=tasteCorner(x,y)
   const score=([type,novelty,size,popular])=>{
    const match=[size,novelty,-novelty,-size][corner]||0
@@ -76,9 +40,6 @@ function mountPreferences(body){
     +Number(tags.includes('Популярное'))*popular*2
     +Number(tags.includes('Незнакомое'))*novelty
   }
-  const sorted=[...outings].sort((a,b)=>score(b)-score(a))
-  const picks=sorted.filter((item,i)=>sorted.findIndex(other=>other[0]===item[0])===i).slice(0,3)
-  ideas.innerHTML='<h3>Идеи для вас</h3>'+picks.map(([type,,,,name])=>'<p><small>'+interests[type]+'</small>'+name+'</p>').join('')
   $('hero').personalize(score([0,1,-1,0])>score([1,-1,1,1]))
  }
  trigger.refresh()
@@ -207,10 +168,6 @@ function openTaste(){
   taste=draft
   try{localStorage.setItem(tasteKey,JSON.stringify(taste))}catch{}
   $('tasteTrigger').refresh()
-  setLayout(offset+homeHeight)
-  if(!reducedMotion())$('tasteIdeas').querySelectorAll('p').forEach((row,i)=>{
-   anim(row,[{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],350,170+60*i)
-  })
   dismiss()
  }
  draw()
