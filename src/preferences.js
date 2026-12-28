@@ -1,5 +1,5 @@
 /* Personalization is local to this prototype, independent of search filters. */
-const tasteKey='afisha.taste.v1'
+const tasteKey='afisha.taste.v2'
 const interests=['Кино','Концерты','Театр','Выставки','Стендап','Спорт','Лекции','Фестивали']
 const moods=['Уютная','Энергичная','Романтическая','Интеллектуальная','Весёлая','Необычная']
 const emptyTaste=()=>({x:0,y:0,tags:[]})
@@ -44,7 +44,8 @@ function mountPreferences(body){
   homeHeight=2890+belowRank+extra
   body.style.height=px(homeHeight-732)
   $('flow').style.height=px(homeHeight)
-  const score=([type,a,b,m])=>4*Number(tags.includes(interests[type]))+x*a+y*b+2*m.filter(i=>tags.includes(moods[i])).length
+  const discovery=(x+y)/2,scale=(y-x)/2
+  const score=([type,a,b,m])=>4*Number(tags.includes(interests[type]))+discovery*a+scale*b+2*m.filter(i=>tags.includes(moods[i])).length
   const sorted=[...outings].sort((a,b)=>score(b)-score(a))
   const picks=sorted.filter((item,i)=>sorted.findIndex(other=>other[0]===item[0])===i).slice(0,3)
   ideas.innerHTML='<h3>Идеи для вас</h3>'+picks.map(([type,,,,name])=>'<p><small>'+interests[type]+'</small>'+name+'</p>').join('')
@@ -64,7 +65,7 @@ function openTaste(){
   <article>
    <h3>Что тебе ближе?</h3>
    <section id="tastePad" tabindex="0" role="group" aria-label="Перемещай точку стрелками" aria-describedby="tastePosition">
-    <span>Масштабное</span><span>Проверенное</span><span>Открытия</span><span>Камерное</span>
+    <span>Масштабное</span><span>Новые открытия</span><span>Проверенное</span><span>Камерное</span>
     <i></i><b></b>
    </section>
    <output id="tastePosition"></output>
@@ -82,7 +83,7 @@ function openTaste(){
   names.forEach((name,i)=>{
    const b=document.createElement('button')
    b.textContent=name
-   b.style.setProperty('--tone', ['#78d8ff','#c6abff','#ffaada','#7eebdc','#ffcd99','#94bdff','#bdbaff','#ffaecc'][i])
+   b.style.setProperty('--tone', ['#ffb6da','#ffc197','#e3b2ff','#ff9fb2','#ffcf9b','#ffadb3','#d7b4ff','#ffaecc'][i])
    b.onclick=()=>{
     draft.tags=draft.tags.includes(name)?draft.tags.filter(t=>t!==name):[...draft.tags,name]
     draw()
@@ -99,12 +100,14 @@ function openTaste(){
  function drawPad(){
   const {x,y}=draft
   pad.style.setProperty('--x',(50+x*41)+'%')
-  pad.style.setProperty('--y',(50-y*33)+'%')
-  panel.style.setProperty('--hue',218+x*30+y*16)
-  pad.classList.toggle('nearLeft',x<-.29&&Math.abs(y)<.48)
-  pad.classList.toggle('nearRight',x>.4&&Math.abs(y)<.48)
-  $('tastePosition').textContent=[Math.abs(x)<.18?'':x>0?'Новые открытия':'Проверенное',Math.abs(y)<.18?'':y>0?'Масштабное':'Камерное'].filter(Boolean).join(' · ')||'Всего понемногу'
-
+  pad.style.setProperty('--y',(50-y*29)+'%')
+  // The two scales run diagonally between opposite corner labels.
+  const discovery=(x+y)/2,scale=(y-x)/2
+  panel.style.setProperty('--hue',319+30*x-20*y)
+  const labels=['Масштабное','Новые открытия','Проверенное','Камерное']
+  const values=[scale,discovery,-discovery,-scale]
+  pad.querySelectorAll('span').forEach((el,i)=>el.style.opacity=.84+.16*unit(values[i]*2))
+  $('tastePosition').textContent=labels.filter((_,i)=>values[i]>.14).join(' · ')||'Всего понемногу'
  }
  let pointer=null,lastPulse=0
  function position(x,y){
@@ -116,12 +119,15 @@ function openTaste(){
  }
  function track(e){
   const r=pad.getBoundingClientRect()
-  position(((e.clientX-r.left)/r.width-.5)/.41,(.5-(e.clientY-r.top)/r.height)/.33)
+  position(((e.clientX-r.left)/r.width-.5)/.41,(.5-(e.clientY-r.top)/r.height)/.29)
  }
  pad.onpointerdown=e=>{
   if(pointer!==null||e.button)return
   pointer=e.pointerId;pad.setPointerCapture(pointer)
-  pad.classList.add('held');track(e)
+  pad.classList.add('held')
+  const corner=Array.from(pad.querySelectorAll('span')).indexOf(e.target)
+  if(corner<0)track(e)
+  else position(corner%2?1:-1,corner<2?1:-1)
   if(!reducedMotion())pad.querySelector('i').animate([{opacity:1,transform:'scale(.7)'},{opacity:0,transform:'scale(1.65)'},{opacity:1,transform:'scale(1)'}],{duration:480,easing:ease})
  }
  pad.onpointermove=e=>{if(pointer===e.pointerId)track(e)}
