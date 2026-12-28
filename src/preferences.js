@@ -45,21 +45,20 @@ function mountPreferences(body){
  trigger.refresh()
 }
 
+const snapTaste=value=>Math.round(value*2)/2
 function openTaste(){
  if(picker||lock)return
  finishWheel();drag=null;cancelAnimationFrame(frame)
- let draft={...taste,tags:[...taste.tags]},closing=false
+ let draft={x:snapTaste(taste.x),y:snapTaste(taste.y),tags:[...taste.tags]},closing=false
  const layer=document.createElement('aside')
  layer.id='tasteLayer'
- layer.innerHTML=`<section id="tastePanel" role="dialog" aria-modal="true" aria-labelledby="tasteTitle">
-  <header><h2 id="tasteTitle">Настроить предпочтения</h2><button aria-label="Закрыть" id="tasteClose">×</button></header>
+ layer.innerHTML=`<section id="tastePanel" role="dialog" aria-modal="true" aria-label="Настроить предпочтения">
+  <button aria-label="Закрыть" id="tasteClose"></button>
   <article>
-   <h3>Что тебе ближе?</h3>
-   <section id="tastePad" tabindex="0" role="group" aria-label="Перемещай точку стрелками" aria-describedby="tastePosition">
+   <section id="tastePad" tabindex="0" role="group" aria-label="Перемещай точку стрелками">
     <span>Масштабное</span><span>Новые открытия</span><span>Проверенное</span><span>Камерное</span>
     <em></em><i></i><b></b>
    </section>
-   <output id="tastePosition"></output>
    <h3>Что показывать чаще?</h3><section id="tasteTypes"></section>
    <section id="tasteExtra" hidden></section>
    <button id="tasteMore" aria-controls="tasteExtra" aria-expanded="false">Показать ещё</button>
@@ -108,24 +107,24 @@ function openTaste(){
  }
  function drawPad(){
   const {x,y}=draft
-  pad.style.setProperty('--x',(50+x*32)+'%')
-  pad.style.setProperty('--y',(50-y*32)+'%')
+  pad.style.setProperty('--x',(50+x*30)+'%')
+  pad.style.setProperty('--y',(50-y*30)+'%')
   const corner=tasteCorner(x,y)
   const labels=pad.querySelectorAll('span')
   labels.forEach((el,i)=>el.style.opacity=corner===i?1:.75)
-  $('tastePosition').textContent=labels[corner]?.textContent||'Всего понемногу'
+  pad.setAttribute('aria-label',(labels[corner]?.textContent||'Всего понемногу')+'. Перемещай точку стрелками')
  }
  let pointer=null,lastPulse=0
  function position(x,y){
   const cell=(x,y)=>Math.round(x*2)+5*Math.round(y*2)
   const before=cell(draft.x,draft.y)
   draft.x=clamp(x,-1,1);draft.y=clamp(y,-1,1)
-  if(cell(draft.x,draft.y)!==before&&performance.now()-lastPulse>48){haptic(6);lastPulse=performance.now()}
+  if(pointer===null&&cell(draft.x,draft.y)!==before&&performance.now()-lastPulse>48){haptic(6);lastPulse=performance.now()}
   drawPad()
  }
  function track(e){
   const r=pad.getBoundingClientRect()
-  position(((e.clientX-r.left)/r.width-.5)/.32,(.5-(e.clientY-r.top)/r.height)/.32)
+  position(((e.clientX-r.left)/r.width-.5)/.30,(.5-(e.clientY-r.top)/r.height)/.30)
  }
  pad.onpointerdown=e=>{
   if(pointer!==null||e.button)return
@@ -137,7 +136,13 @@ function openTaste(){
   if(!reducedMotion())pad.querySelector('i').animate([{opacity:1,transform:'scale(.7)'},{opacity:0,transform:'scale(1.65)'},{opacity:1,transform:'scale(1)'}],{duration:480,easing:ease})
  }
  pad.onpointermove=e=>{if(pointer===e.pointerId)track(e)}
- pad.onlostpointercapture=()=>{pointer=null;pad.classList.remove('held')}
+ pad.onlostpointercapture=e=>{
+  if(pointer!==e.pointerId)return
+  pad.classList.remove('held')
+  position(snapTaste(draft.x),snapTaste(draft.y))
+  pointer=null
+  haptic(7)
+ }
  pad.onkeydown=e=>{
   const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]
   if(delta){e.preventDefault();position(draft.x+delta[0]/2,draft.y+delta[1]/2)}
@@ -147,7 +152,7 @@ function openTaste(){
   closing=true
   if(!reducedMotion()){
    anim(layer,[{opacity:1},{opacity:0}],240)
-   await anim(panel,[{translate:'0 0'},{translate:'0 100%'}],260).finished
+   await anim(panel,[{translate:getComputedStyle(panel).translate},{translate:'0 100%'}],260).finished
   }
   layer.remove();picker=null
   parts.forEach(el=>el.inert=false)
@@ -159,7 +164,31 @@ function openTaste(){
    e.preventDefault();$(e.shiftKey?'tasteApply':'tasteClose').focus()
   }
  }}
- $('tasteClose').onclick=dismiss
+ const handle=$('tasteClose')
+ let pull=null
+ handle.onpointerdown=e=>{
+  if(!e.isPrimary||e.button||closing)return
+  panel.getAnimations().forEach(a=>a.cancel())
+  pull={y:e.clientY,time:performance.now(),distance:0}
+  handle.setPointerCapture(e.pointerId)
+ }
+ handle.onpointermove=e=>{
+  if(!pull||!e.isPrimary)return
+  pull.distance=Math.max(0,(e.clientY-pull.y)/scale)
+  panel.style.translate='0 '+px(pull.distance)
+ }
+ handle.onlostpointercapture=e=>{
+  if(!pull||closing)return
+  const {distance,time}=pull
+  pull=null
+  if(distance>72||(distance>22&&distance/(performance.now()-time)>.45)){
+   haptic(9);dismiss()
+  }else{
+   panel.style.translate='0 0'
+   if(!reducedMotion())anim(panel,[{translate:'0 '+px(distance)},{translate:'0 0'}],280)
+  }
+ }
+ handle.onclick=e=>{if(!e.detail)dismiss()}
  layer.onclick=e=>{if(e.target===layer)dismiss()}
  $('tasteReset').onclick=()=>{draft=emptyTaste();draw()}
  $('tasteApply').onclick=()=>{
