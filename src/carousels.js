@@ -39,6 +39,7 @@ function dots(p,n,y,w){
 // One card per gesture. A second drag picks up the current animation in place.
 function pager(el,n,step,initial,draw,save,indicator){
  const interval=10000
+ const isPoster=el.id==='hero'||el.id==='poster'
  let elapsed=0,previous=0
  function clock(now){
   if(!el.isConnected)return
@@ -67,9 +68,15 @@ function pager(el,n,step,initial,draw,save,indicator){
   let from=fraction,start=performance.now(),len=Math.abs(dir-from)
   const isDeck=el.id==='fan'
   let duration=isDeck?clamp((dir?505:340)*Math.sqrt(len)-Math.min(1,Math.abs(v))*48,190,505):clamp((dir?430:300)*Math.sqrt(len)-Math.abs(v)*43,155,430)
+  if(isPoster){
+   duration=clamp((dir?590:410)*Math.sqrt(len)-Math.min(2,Math.abs(v))*68,185,590)
+   if(reducedMotion())duration=1
+  }
   const slope=clamp(-v*duration/(step*(dir-from||1)),0,isDeck?1.85:2.55)
   function tick(now){
    let t=unit((now-start)/duration),u=t*(slope+t*(3-2*slope+t*(slope-2)))
+   // Match the release velocity and decelerate to zero without overshooting.
+   if(isPoster)u=1-(1-t)**4*(1+(4-slope)*t)
    if(t<1){fraction=from+(dir-from)*u;draw(base,fraction);raf=requestAnimationFrame(tick)}
    else{
     base=mod(base+dir,n);fraction=target=raf=0;save(base);draw(base,0)
@@ -219,14 +226,23 @@ function posters(parent,home=true){
    const buy=btn(card,'Билет от '+price+' ₽',102,493,171,44,()=>bottomPopup(false))
    if(key==='dora')buy.textContent=buy.getAttribute('aria-label')
   }
+  box(card,'',0,0,w,h,'posterShade')
   return card
  })
  pager(rail,items.length,w,0,(index,t)=>{
+  const amount=Math.abs(t),dir=Math.sign(t)
+  const next=mod(index+dir,items.length)
   slides.forEach((card,i)=>{
-   let d=mod(i-index,items.length)
-   if(d>1||items.length===2&&t<0&&d)d-=items.length
-   card.inert=i!==index
-   card.style.transform='translate3d('+px((d-t)*(w+8))+',0,0) scale('+(1-.045*unit(Math.abs(d-t)))+')'
+   const front=i===index
+   card.inert=!front
+   card.style.visibility=front||i===next?'visible':'hidden'
+   if(!front&&i!==next)return
+   card.style.zIndex=front?2:1
+   // The outgoing poster tracks the finger. The next one sits behind it.
+   const depth=front?0:1-amount
+   const x=front?-t*w:dir*w*.19*depth
+   card.style.transform='translate3d('+px(x)+',0,0) scale('+(1+.045*depth)+')'
+   card.lastChild.style.opacity=.32*depth
   })
   progress(index+t)
  },()=>{},progress.node)

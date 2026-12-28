@@ -62,7 +62,7 @@ button:focus-visible{outline:3px solid #ff6e62;outline-offset:-3px}
 #calendar{isolation:isolate}
 #sheet{background:#fcfcfc}
 #sheet.withBanner{background:linear-gradient(#000 0 3px,#fcfcfc 3px)}
-#heroWrap:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:#000}
+#heroWrap:before{content:"";position:absolute;inset:0 0 auto;height:24px;background:#000}
 #ticket{overflow:hidden}
 #sheet.withTicket:before{content:"";position:absolute;top:0;left:24px;right:24px;height:3px;background:#fcfcfc}
 .dots{pointer-events:none}
@@ -457,7 +457,7 @@ main{box-shadow:0 0 0 8px #111113,0 0 0 9.5px #29292b,0 18px 54px #15192329;isol
 #ranking .dots i.on{background:#ffffff55}
 .dots i.on:after{content:"";display:block;height:100%;background:#212124;transform:scaleX(var(--progress,0));transform-origin:left}
 #ranking .dots i.on:after{background:white}
-.bill{border-radius:24px;overflow:hidden;color:white;text-align:center;background:#090a0d;font:13px/18px var(--appFont)}
+.bill{border-radius:0;overflow:hidden;color:white;text-align:center;background:#090a0d;font:13px/18px var(--appFont)}
 .bill img{width:100%;mask-image:linear-gradient(black 26%,#0006 44%,transparent 65%)}
 .bill.maserati{background:#200508}
 .maserati img{top:-65px;mask-image:linear-gradient(black 42%,transparent 68%)}
@@ -477,7 +477,9 @@ main{box-shadow:0 0 0 8px #111113,0 0 0 9.5px #29292b,0 18px 54px #15192329;isol
 #popup #screens{display:block;width:100%;padding:0}
 #popup>section>h2{text-align:center;font-size:21px;margin:6px 25px}
 #popup>section>button{position:relative;background:#212124;color:white;font:700 16px var(--appFont);width:100%;height:50px;margin-top:22px}
-#hero{background:linear-gradient(#000 24px,transparent 24px)}
+#hero,#poster{border-radius:24px;isolation:isolate;overflow:hidden}
+.bill{will-change:transform;box-shadow:0 0 32px #0005}
+.posterShade{background:#070710;pointer-events:none;will-change:opacity}
 #filmBody>.dots i,#filmBody>.dots i.on{background:#ffffff55}
 #filmBody>.dots i.on:after{background:white}
 #navSettings{display:none}
