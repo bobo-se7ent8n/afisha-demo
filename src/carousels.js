@@ -200,11 +200,12 @@ function ranking(p,y){
 
 function posters(parent,home=true){
  const w=home?375:335,h=home?568:387
- const rail=box(parent,home?'hero':'poster',home?0:20,0,w,h,'swipe')
+ const rail=box(parent,home?'hero':'poster',0,0,375,h,'swipe')
+ const inset=(375-w)/2,step=w+inset
  const items=home?['dora','hero']:['poster','summit','maserati']
  const progress=dots(parent,items.length,home?582:369,375)
  const slides=items.map((key,index)=>{
-  const card=box(rail,'',0,0,w,h,'bill '+key)
+  const card=box(rail,'',inset,0,w,h,'bill '+key)
   if(key==='hero'||key==='poster'){
    svg(card,key).setAttribute('aria-label','Увидеть всё. Документальный, 2 ч 54 мин, 18+')
   }else{
@@ -226,18 +227,24 @@ function posters(parent,home=true){
    const buy=btn(card,'Билет от '+price+' ₽',102,493,171,44,()=>bottomPopup(false))
    if(key==='dora')buy.textContent=buy.getAttribute('aria-label')
   }
-  box(card,'',0,0,w,h,'posterShade')
+  if(home)box(card,'',0,0,w,h,'posterShade')
   return card
  })
- pager(rail,items.length,w,0,(index,t)=>{
+ pager(rail,items.length,step,0,(index,t)=>{
   const amount=Math.abs(t),dir=Math.sign(t)
   const next=mod(index+dir,items.length)
+  if(!home)progress.node.style.opacity=1-smooth(Math.min(amount,1-amount)*6)
   slides.forEach((card,i)=>{
    const front=i===index
    card.inert=!front
    card.style.visibility=front||i===next?'visible':'hidden'
    if(!front&&i!==next)return
    card.style.zIndex=front?2:1
+   if(!home){
+    // Leave the 20px gutter between cards, clipping only at the screen edge.
+    move(card,((front?0:dir)-t)*step)
+    return
+   }
    // The outgoing poster tracks the finger. The next one sits behind it.
    const depth=front?0:1-amount
    const x=front?-t*w:dir*w*.19*depth
