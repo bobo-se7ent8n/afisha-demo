@@ -105,10 +105,6 @@ function bottomPopup(settings){
  layer.append(panel)
  if(settings){
   panel.append($('screens'))
-  const filtersButton=document.createElement('button')
-  filtersButton.textContent='Фильтры событий'
-  filtersButton.onclick=()=>{dismiss();openFilters()}
-  panel.append(filtersButton)
  }
  else panel.innerHTML='<h2>Откроется флоу покупки билета</h2>'
  const close=document.createElement('button')

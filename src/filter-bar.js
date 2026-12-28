@@ -100,7 +100,7 @@ function calendar(p){
  }
  refreshWeek()
  const rail=box(c,'filterRail',0,66,375,80,'rail'),tr=box(rail,'chipTrack',0,0,700,80)
- const ico=btn(tr,'Фильтры',20,20,44,40,()=>mobileDemo()?bottomPopup(true):openFilters())
+ const ico=btn(tr,'Фильтры',20,20,44,40,openFilters)
  ico.id='filterIcon';ico.className='chip'
  ico.setAttribute('aria-haspopup','dialog');ico.setAttribute('aria-expanded','false')
  svg(ico,'filterIcon').classList.add('glyph')

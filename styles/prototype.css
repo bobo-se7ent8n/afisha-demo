@@ -487,5 +487,4 @@ main{box-shadow:0 0 0 8px #111113,0 0 0 9.5px #29292b,0 18px 54px #15192329;isol
  #navSettings{display:block}
  #foot button:first-of-type{display:none}
 }
-#popup>section>button:first-of-type:not(:last-child){background:#e5e5e9;color:#212124;margin-bottom:-12px}
 .bill .recommendation{font:700 13px/20px var(--appFont)}
