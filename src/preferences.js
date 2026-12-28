@@ -109,7 +109,7 @@ function openTaste(){
  }
  function drawPad(){
   const {x,y}=draft
-  pad.style.setProperty('--x',(50+x*41)+'%')
+  pad.style.setProperty('--x',(50+x*40)+'%')
   pad.style.setProperty('--y',(50-y*24)+'%')
   const corner=tasteCorner(x,y)
   const labels=pad.querySelectorAll('span')
@@ -118,7 +118,7 @@ function openTaste(){
  }
  let pointer=null,lastPulse=0
  function position(x,y){
-  const cell=(x,y)=>Math.round(x*4)+10*Math.round(y*3)
+  const cell=(x,y)=>Math.round(x*2)+5*Math.round(y*2)
   const before=cell(draft.x,draft.y)
   draft.x=clamp(x,-1,1);draft.y=clamp(y,-1,1)
   if(cell(draft.x,draft.y)!==before&&performance.now()-lastPulse>48){haptic(6);lastPulse=performance.now()}
@@ -126,7 +126,7 @@ function openTaste(){
  }
  function track(e){
   const r=pad.getBoundingClientRect()
-  position(((e.clientX-r.left)/r.width-.5)/.41,(.5-(e.clientY-r.top)/r.height)/.24)
+  position(((e.clientX-r.left)/r.width-.5)/.40,(.5-(e.clientY-r.top)/r.height)/.24)
  }
  pad.onpointerdown=e=>{
   if(pointer!==null||e.button)return
@@ -141,7 +141,7 @@ function openTaste(){
  pad.onlostpointercapture=()=>{pointer=null;pad.classList.remove('held')}
  pad.onkeydown=e=>{
   const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]
-  if(delta){e.preventDefault();position(draft.x+delta[0]/4,draft.y+delta[1]/3)}
+  if(delta){e.preventDefault();position(draft.x+delta[0]/2,draft.y+delta[1]/2)}
  }
  async function dismiss(){
   if(closing)return
