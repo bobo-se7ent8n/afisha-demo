@@ -1,34 +1,57 @@
 /* Personalization is local to this prototype, independent of search filters. */
 const tasteKey='afisha.taste.v2'
-const interests=['Кино','Концерты','Театр','Выставки','Стендап','Спорт','Лекции','Фестивали']
-const moods=['Уютная','Энергичная','Романтическая','Интеллектуальная','Весёлая','Необычная']
+const interests=['Кино','Концерты','Театр','Выставки','Стендап','Спорт','Лекции','Фестивали','Детям','Шоу','Квесты','Квизы','Праздники','Образование','Туристам','Экскурсии','Распродажа','Другое']
+const mainTypes=['Кино','Концерты','Театр','Спорт','Детям','Стендап']
+const priorities=['Любимое','Популярное','Незнакомое']
+const priorityIcons=[
+ '<path fill="#ff9bcf" d="M20 35C14 31 3 23 3 13C3 3 15 1 20 10C25 1 37 3 37 13C37 23 26 31 20 35Z"/>',
+ '<path fill="#ff9952" d="M19 2C29 8 25 15 29 18Q32 15 31 10C44 28 30 38 20 38S-1 27 10 13Q10 19 14 20C12 12 20 10 19 2Z"/><path fill="#ffe38d" d="M20 37Q8 34 21 19Q21 24 26 28Q29 36 20 37Z"/>',
+ '<path fill="#c6a9ff" d="M4 23L11 7Q15 3 18 9L18 15H22V9Q25 3 29 7L36 23Z"/><g stroke="#c6a9ff" stroke-width="4" fill="#51406a"><circle cx="11" cy="26" r="8"/><circle cx="29" cy="26" r="8"/></g>'
+]
+function tasteCorner(x,y){
+ if(Math.hypot(x,y)<.13)return -1
+ return (y<0?2:0)+(x>0?1:0)
+}
 const emptyTaste=()=>({x:0,y:0,tags:[]})
 function readTaste(){
  try{
   const data=JSON.parse(localStorage.getItem(tasteKey))
-  if(data&&Number.isFinite(data.x)&&Number.isFinite(data.y)&&Math.abs(data.x)<=1&&Math.abs(data.y)<=1&&Array.isArray(data.tags))return data
+  if(data&&Number.isFinite(data.x)&&Number.isFinite(data.y)&&Math.abs(data.x)<=1&&Math.abs(data.y)<=1&&Array.isArray(data.tags)){
+   data.tags=data.tags.filter(t=>interests.includes(t)||priorities.includes(t))
+   return data
+  }
  }catch{}
  return emptyTaste()
 }
 let taste=readTaste()
-// Category, discovery, scale, atmosphere, suggested outing.
+// Category, discovery, scale, popular, suggested outing.
 const outings=[
- [0,-1,-1,[0,2],'Киноклассика в маленьком зале'],
- [0,1,1,[3,5],'Премьеры авторского кино'],
- [1,-1,1,[1,4],'Большой концерт любимых хитов'],
- [1,1,-1,[0,2],'Джаз в камерном клубе'],
- [2,-1,1,[2,3],'Классика на большой сцене'],
- [2,1,-1,[5,3],'Спектакль в квартире'],
- [3,-1,-1,[0,3],'Экскурсия по любимому музею'],
- [3,1,1,[5,1],'Мультимедийная выставка'],
- [4,-1,1,[4,1],'Стендап известных комиков'],
- [4,1,-1,[4,0],'Открытый микрофон'],
- [5,-1,1,[1,4],'Матч на стадионе'],
- [5,1,-1,[5,1],'Мастер-класс по скалолазанию'],
- [6,-1,-1,[0,3],'Разговор об истории искусства'],
- [6,1,1,[3,5],'Научное шоу на большой сцене'],
- [7,-1,1,[1,4],'Летний фестиваль музыки'],
- [7,1,-1,[0,5],'Фестиваль независимых издательств']
+ [0,-1,-1,0,'Киноклассика в маленьком зале'],
+ [0,1,1,1,'Премьеры авторского кино'],
+ [1,-1,1,1,'Большой концерт любимых хитов'],
+ [1,1,-1,0,'Джаз в камерном клубе'],
+ [2,-1,1,1,'Классика на большой сцене'],
+ [2,1,-1,0,'Спектакль в квартире'],
+ [3,-1,-1,0,'Экскурсия по любимому музею'],
+ [3,1,1,1,'Мультимедийная выставка'],
+ [4,-1,1,1,'Стендап известных комиков'],
+ [4,1,-1,0,'Открытый микрофон'],
+ [5,-1,1,1,'Матч на стадионе'],
+ [5,1,-1,0,'Мастер-класс по скалолазанию'],
+ [6,-1,-1,0,'Разговор об истории искусства'],
+ [6,1,1,1,'Научное шоу на большой сцене'],
+ [7,-1,1,1,'Летний фестиваль музыки'],
+ [7,1,-1,0,'Фестиваль независимых издательств'],
+ [8,-1,1,1,'Семейный мюзикл'],
+ [9,1,1,1,'Световое шоу'],
+ [10,1,-1,0,'Детективный квест'],
+ [11,-1,-1,1,'Музыкальный квиз'],
+ [12,-1,1,1,'Городской праздник'],
+ [13,1,-1,0,'Мастерская керамики'],
+ [14,-1,1,1,'Прогулка по центру города'],
+ [15,1,-1,0,'Экскурсия по тайным дворам'],
+ [16,-1,-1,0,'Спеццены на дневные сеансы'],
+ [17,1,-1,0,'Клуб настольных игр']
 ]
 function mountPreferences(body){
  const ideas=box(body,'tasteIdeas',20,2000+belowRank,335,174)
@@ -44,12 +67,19 @@ function mountPreferences(body){
   homeHeight=2890+belowRank+extra
   body.style.height=px(homeHeight-732)
   $('flow').style.height=px(homeHeight)
-  const discovery=(x+y)/2,scale=(y-x)/2
-  const score=([type,a,b,m])=>4*Number(tags.includes(interests[type]))+discovery*a+scale*b+2*m.filter(i=>tags.includes(moods[i])).length
+  const corner=tasteCorner(x,y)
+  const score=([type,novelty,size,popular])=>{
+   const match=[size,novelty,-novelty,-size][corner]||0
+   const favorite=tags.includes(interests[type])
+   return match*Math.max(Math.abs(x),Math.abs(y))+4*favorite
+    +Number(tags.includes('Любимое'))*(favorite?3:-novelty)
+    +Number(tags.includes('Популярное'))*popular*2
+    +Number(tags.includes('Незнакомое'))*novelty
+  }
   const sorted=[...outings].sort((a,b)=>score(b)-score(a))
   const picks=sorted.filter((item,i)=>sorted.findIndex(other=>other[0]===item[0])===i).slice(0,3)
   ideas.innerHTML='<h3>Идеи для вас</h3>'+picks.map(([type,,,,name])=>'<p><small>'+interests[type]+'</small>'+name+'</p>').join('')
-  $('hero').personalize(score([0,1,-1,[3,5]])>score([1,-1,1,[1,4,2]]))
+  $('hero').personalize(score([0,1,-1,0])>score([1,-1,1,1]))
  }
  trigger.refresh()
 }
@@ -66,11 +96,13 @@ function openTaste(){
    <h3>Что тебе ближе?</h3>
    <section id="tastePad" tabindex="0" role="group" aria-label="Перемещай точку стрелками" aria-describedby="tastePosition">
     <span>Масштабное</span><span>Новые открытия</span><span>Проверенное</span><span>Камерное</span>
-    <i></i><b></b>
+    <em></em><i></i><b></b>
    </section>
    <output id="tastePosition"></output>
    <h3>Что показывать чаще?</h3><section id="tasteTypes"></section>
-   <h3>Какая атмосфера нравится?</h3><section id="tasteMoods"></section>
+   <section id="tasteExtra" hidden></section>
+   <button id="tasteMore" aria-controls="tasteExtra" aria-expanded="false">Показать ещё</button>
+   <h3>Предпочтения</h3><section id="tastePriorities"></section>
   </article>
   <footer><button id="tasteReset">Сбросить</button><button id="tasteApply">Применить</button></footer>
  </section>`
@@ -83,7 +115,8 @@ function openTaste(){
   names.forEach((name,i)=>{
    const b=document.createElement('button')
    b.textContent=name
-   b.style.setProperty('--tone', ['#ffb6da','#ffc197','#e3b2ff','#ff9fb2','#ffcf9b','#ffadb3','#d7b4ff','#ffaecc'][i])
+   if(id==='tastePriorities')b.insertAdjacentHTML('afterbegin','<span><svg aria-hidden="true" viewBox="0 0 40 40">'+priorityIcons[i]+'</svg></span>')
+   b.style.setProperty('--tone', ['#ffb6da','#ffc197','#e3b2ff','#ff9fb2','#ffcf9b','#ffadb3','#d7b4ff','#ffaecc'][i%8])
    b.onclick=()=>{
     draft.tags=draft.tags.includes(name)?draft.tags.filter(t=>t!==name):[...draft.tags,name]
     draw()
@@ -92,22 +125,35 @@ function openTaste(){
    $(id).append(b);buttons.push(b)
   })
  }
- choices('tasteTypes',interests);choices('tasteMoods',moods)
+ choices('tasteTypes',mainTypes)
+ const extra=interests.filter(t=>!mainTypes.includes(t))
+ choices('tasteExtra',extra)
+ choices('tastePriorities',priorities)
+ const more=$('tasteMore')
+ function updateMore(){
+  const count=extra.filter(t=>draft.tags.includes(t)).length
+  more.textContent=$('tasteExtra').hidden?'Показать ещё'+(count?' · '+count:''):'Свернуть'
+ }
+ more.onclick=()=>{
+  const block=$('tasteExtra')
+  block.hidden=!block.hidden
+  more.setAttribute('aria-expanded',!block.hidden)
+  updateMore()
+  if(!block.hidden&&!reducedMotion())anim(block,[{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}],240)
+ }
  function draw(){
+  updateMore()
   for(const b of buttons)b.setAttribute('aria-pressed',draft.tags.includes(b.textContent))
   drawPad()
  }
  function drawPad(){
   const {x,y}=draft
   pad.style.setProperty('--x',(50+x*41)+'%')
-  pad.style.setProperty('--y',(50-y*29)+'%')
-  // The two scales run diagonally between opposite corner labels.
-  const discovery=(x+y)/2,scale=(y-x)/2
-  panel.style.setProperty('--hue',319+30*x-20*y)
-  const labels=['Масштабное','Новые открытия','Проверенное','Камерное']
-  const values=[scale,discovery,-discovery,-scale]
-  pad.querySelectorAll('span').forEach((el,i)=>el.style.opacity=.84+.16*unit(values[i]*2))
-  $('tastePosition').textContent=labels.filter((_,i)=>values[i]>.14).join(' · ')||'Всего понемногу'
+  pad.style.setProperty('--y',(50-y*24)+'%')
+  const corner=tasteCorner(x,y)
+  const labels=pad.querySelectorAll('span')
+  labels.forEach((el,i)=>el.style.opacity=corner===i?1:.75)
+  $('tastePosition').textContent=labels[corner]?.textContent||'Всего понемногу'
  }
  let pointer=null,lastPulse=0
  function position(x,y){
@@ -119,7 +165,7 @@ function openTaste(){
  }
  function track(e){
   const r=pad.getBoundingClientRect()
-  position(((e.clientX-r.left)/r.width-.5)/.41,(.5-(e.clientY-r.top)/r.height)/.29)
+  position(((e.clientX-r.left)/r.width-.5)/.41,(.5-(e.clientY-r.top)/r.height)/.24)
  }
  pad.onpointerdown=e=>{
   if(pointer!==null||e.button)return
